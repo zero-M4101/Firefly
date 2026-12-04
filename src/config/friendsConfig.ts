@@ -42,7 +42,7 @@ export const friendsConfig: FriendLink[] = [
 	// 	enabled: true,
 	// },
 	{
-		title: "旭东",
+		title: "laity",
 		imgurl: "https://laity6767.github.io/assets/lander.webp",
 		desc: "将来的社长",
 		siteurl: "https://laity6767.github.io/",
