@@ -47,9 +47,8 @@ export const siteConfig: SiteConfig = {
 	// 站点副标题
 	subtitle: "记录技术与生活",
 
-	// 站点 URL
 	// 站点 URL（部署后请改成你的实际域名，影响 RSS、OG 分享图、sitemap 的绝对链接）
-	// TODO: 部署到 Vercel 后改为 https://<你的项目名>.vercel.app 或绑定你的自定义域名
+	// GitHub Pages 项目页：https://<用户名>.github.io/<仓库名>
 	site_url: "https://zero-m4101.github.io",
 
 	// 站点描述

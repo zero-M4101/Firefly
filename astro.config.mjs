@@ -71,7 +71,10 @@ const adapter = process.env.CF_WORKERS
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: "/",
+	// GitHub Pages 项目页部署在 https://<user>.github.io/<repo>/ 子路径下，
+	// 因此 base 必须与仓库名一致，否则所有静态资源会 404。
+	// 若日后绑定自定义域名（部署到根路径），改回 "/" 即可。
+	base: "/Firefly",
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建

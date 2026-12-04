@@ -80,8 +80,19 @@ async function getLocalImageInfo(
 ): Promise<{ url: string; width: number; height: number } | null> {
 	const img = await loadLocalImage(src, basePath);
 	if (!img) return null;
+	// img.src 已经由 url() 拼过 BASE_URL（例如 /Firefly/_astro/xxx.png）。
+	// 若 base 是站点根（site_url），直接拼接会得到 /Firefly/Firefly/... 的重复前缀，
+	// 这里按「先相对路径解析，再补 origin」的方式处理，避免重复。
+	const resolved = new URL(url(img.src), base);
+	const siteBase = import.meta.env.BASE_URL.replace(/\/+$/, "");
+	if (siteBase && siteBase !== "/") {
+		const duplicated = `${siteBase}${siteBase}`;
+		if (resolved.pathname.startsWith(duplicated)) {
+			resolved.pathname = resolved.pathname.slice(siteBase.length);
+		}
+	}
 	return {
-		url: new URL(url(img.src), base).toString(),
+		url: resolved.toString(),
 		width: img.width,
 		height: img.height,
 	};
