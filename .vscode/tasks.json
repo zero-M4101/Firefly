@@ -19,9 +19,13 @@
 		{
 			"label": "new-post: 新建文章",
 			"type": "shell",
-			"command": "pnpm new-post",
-			"args": ["${input:postSlug}"],
-			"problemMatcher": []
+			"command": "node scripts/new-post.js ${input:postSlug}",
+			"problemMatcher": [],
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated",
+				"clear": true
+			}
 		},
 		{
 			"label": "build: 完整构建",
