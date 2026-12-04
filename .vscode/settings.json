@@ -1,0 +1,53 @@
+{
+	"editor.formatOnSave": true,
+	"[javascript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[typescript]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[json]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[jsonc]": {
+		"editor.defaultFormatter": "biomejs.biome"
+	},
+	"[astro]": {
+		"editor.defaultFormatter": "astro-build.astro-vscode"
+	},
+	"[svelte]": {
+		"editor.defaultFormatter": "svelte.svelte-vscode"
+	},
+	"[markdown]": {
+		"editor.formatOnSave": false,
+		"editor.wordWrap": "on"
+	},
+	"[mdx]": {
+		"editor.formatOnSave": false,
+		"editor.wordWrap": "on"
+	},
+	"editor.codeActionsOnSave": {
+		"quickfix.biome": "explicit",
+		"source.organizeImports.biome": "explicit"
+	},
+	"files.associations": {
+		"*.mdx": "mdx"
+	},
+	"search.exclude": {
+		"**/node_modules": true,
+		"**/dist": true,
+		"**/.astro": true,
+		"**/pnpm-lock.yaml": true
+	},
+	"files.watcherExclude": {
+		"**/node_modules/**": true,
+		"**/dist/**": true,
+		"**/.astro/**": true
+	},
+	"typescript.tsdk": "node_modules/typescript/lib",
+	"emmet.includeLanguages": {
+		"astro": "html"
+	},
+	"astro.content-intellisense": true,
+	"astro.updateImportsOnFileMove.enabled": true
+}

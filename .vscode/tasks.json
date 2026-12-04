@@ -1,0 +1,57 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "dev: 启动本地预览",
+			"type": "shell",
+			"command": "pnpm dev",
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"presentation": {
+				"reveal": "always",
+				"panel": "dedicated"
+			}
+		},
+		{
+			"label": "new-post: 新建文章",
+			"type": "shell",
+			"command": "pnpm new-post",
+			"args": ["${input:postSlug}"],
+			"problemMatcher": []
+		},
+		{
+			"label": "build: 完整构建",
+			"type": "shell",
+			"command": "pnpm build",
+			"problemMatcher": ["$tsc"]
+		},
+		{
+			"label": "check: 类型检查",
+			"type": "shell",
+			"command": "pnpm type-check",
+			"problemMatcher": ["$tsc"]
+		},
+		{
+			"label": "git: 提交并推送",
+			"type": "shell",
+			"command": "git add -A && git commit -m \"${input:commitMessage}\" && git push origin master",
+			"problemMatcher": []
+		}
+	],
+	"inputs": [
+		{
+			"id": "postSlug",
+			"type": "promptString",
+			"description": "文章文件名（英文/数字/连字符，如 my-second-post）"
+		},
+		{
+			"id": "commitMessage",
+			"type": "promptString",
+			"description": "提交信息（如 feat: 添加文章）"
+		}
+	]
+}
